@@ -3,12 +3,12 @@ const contCategorias = document.getElementById("categorias");
 
 let categoriaActiva = "";
 
-// agrupar productos
+//  agrupar productos
 function agruparCategorias() {
   const categorias = {};
 
   CONFIG.productos.forEach(p => {
-    if (!categorias[p.categoria]) { // 🔥 FIX IMPORTANTE
+    if (!categorias[p.categoria]) {
       categorias[p.categoria] = [];
     }
     categorias[p.categoria].push(p);
@@ -17,17 +17,14 @@ function agruparCategorias() {
   return categorias;
 }
 
-// icono por categoría
+//  icono por categoría
 function iconoCategoria(cat) {
   if (cat === "Burger") return "fa-burger";
-  if (cat === "Entradas") return "fa-drumstick-bite";
-  if (cat === "Pizzas") return "fa-pizza-slice";
-  if (cat === "Postres") return "fa-ice-cream";
-  if (cat === "Sandwiches") return "fa-bread-slice";
+  if (cat === "Extras") return "fa-bacon";
   return "fa-utensils";
 }
 
-// precios
+//  precios
 function generarPrecio(p) {
 
   if (p.precioChico && p.precioGrande) {
@@ -51,7 +48,7 @@ function generarPrecio(p) {
   return `<span class="text-red-500 font-semibold">${p.precio || ""}</span>`;
 }
 
-// render categorías
+//  render categorías
 function renderCategorias() {
 
   contCategorias.innerHTML = CONFIG.categorias.map(cat => `
@@ -69,14 +66,36 @@ function renderCategorias() {
   `).join("");
 }
 
-// render productos (CON ICONO)
+//  render productos
 function renderProductos() {
 
   const categorias = agruparCategorias();
   const productos = categorias[categoriaActiva] || [];
 
+  //  info especial para burgers
+  const infoExtra = categoriaActiva === "Burger" ? `
+    
+    <div class="bg-[#1c1c1c]/80 border border-white/10 
+                rounded-2xl p-4 mb-4 text-center">
+
+      <p class="text-sm text-gray-300">
+         Simple <span class="text-red-500 font-semibold">$9.000</span> • 
+         Doble <span class="text-red-500 font-semibold">$11.000</span> • 
+        Triple <span class="text-red-500 font-semibold">$13.000</span>
+      </p>
+
+      <p class="text-xs text-gray-400 mt-2">
+        Todos los combos incluyen bebida 🥤
+      </p>
+
+    </div>
+
+  ` : "";
+
   menu.innerHTML = `
     <div class="grid gap-4">
+
+      ${infoExtra}
 
       ${productos.map(p => `
 
@@ -120,14 +139,14 @@ function renderProductos() {
   `;
 }
 
-// cambiar categoría
+//  cambiar categoría
 function cambiarCategoria(cat) {
   categoriaActiva = cat;
   renderCategorias();
   renderProductos();
 }
 
-// init
+//  init
 function init() {
 
   document.getElementById("nombre").textContent = CONFIG.nombre;
